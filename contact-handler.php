@@ -61,9 +61,9 @@ if (!filter_var($contact_email, FILTER_VALIDATE_EMAIL)) {
 }
 
 // Email configuration
-$to = 'foundation@incarcerationrestoration.org';
+$to = 'incarcerationrestoration@gmail.com';
 $subject = 'New Contact Form Submission - IRF';
-$headers = 'From: noreply@incarcerationrestoration.org' . "\r\n" .
+$headers = 'From: incarcerationrestoration@gmail.com' . "\r\n" .
            'Reply-To: ' . $contact_email . "\r\n" .
            'Content-Type: text/plain; charset=UTF-8' . "\r\n" .
            'X-Mailer: PHP/' . phpversion();

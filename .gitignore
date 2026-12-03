@@ -4,3 +4,9 @@ Thumbs.db
 .env
 node_modules/
 
+
+# Mail setup profiles contain account passwords: never commit or deploy
+*.mobileconfig
+*Secure Email Setup.vbs
+irf-deploy-key.pub.txt
+.deploy-backup/

@@ -5,9 +5,12 @@ document.addEventListener('DOMContentLoaded', function() {
     
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
             const targetId = this.getAttribute('href');
+            if (!targetId || targetId === '#') {
+                return;
+            }
+
+            e.preventDefault();
             const targetSection = document.querySelector(targetId);
             
             if (targetSection) {
@@ -288,6 +291,26 @@ document.addEventListener('DOMContentLoaded', function() {
     // Video background fallback
     const heroVideo = document.getElementById('heroVideo');
     if (heroVideo) {
+        heroVideo.muted = true;
+        heroVideo.loop = true;
+        heroVideo.playsInline = true;
+
+        const playHeroVideo = () => {
+            const playPromise = heroVideo.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    // Autoplay may be delayed until the browser allows muted playback.
+                });
+            }
+        };
+
+        const restartHeroVideo = () => {
+            if (!Number.isNaN(heroVideo.duration) && heroVideo.duration > 0) {
+                heroVideo.currentTime = 0;
+            }
+            playHeroVideo();
+        };
+
         heroVideo.addEventListener('error', function() {
             // If video fails to load, add a fallback background
             const heroSection = document.querySelector('.hero');
@@ -304,6 +327,21 @@ document.addEventListener('DOMContentLoaded', function() {
         heroVideo.addEventListener('canplay', function() {
             const overlay = document.querySelector('.video-overlay');
             overlay.style.opacity = '1';
+            playHeroVideo();
+        });
+
+        heroVideo.addEventListener('ended', restartHeroVideo);
+
+        heroVideo.addEventListener('timeupdate', function() {
+            if (heroVideo.duration && heroVideo.duration - heroVideo.currentTime < 0.2) {
+                restartHeroVideo();
+            }
+        });
+
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden && heroVideo.paused) {
+                playHeroVideo();
+            }
         });
     }
 });
@@ -314,10 +352,10 @@ window.addEventListener('scroll', function() {
     const scrolled = window.scrollY > 50;
     
     if (scrolled) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+        navbar.style.background = '#ffffff';
         navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
     } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.background = '#ffffff';
         navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
     }
 });
@@ -367,43 +405,54 @@ document.addEventListener('DOMContentLoaded', function() {
     const contactModal = document.getElementById('contactModal');
     const referralModal = document.getElementById('referralModal');
     const contactModalBtn = document.getElementById('contactModalBtn');
-    const referralModalBtn = document.getElementById('referralModalBtn');
+    const referralModalBtns = document.querySelectorAll('#referralModalBtn, .referral-trigger');
+
+    function openModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
     
     // Open contact modal
     if (contactModalBtn) {
-        contactModalBtn.addEventListener('click', function() {
-            contactModal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
+        contactModalBtn.addEventListener('click', function(event) {
+            event.preventDefault();
+            openModal(contactModal);
         });
     }
     
     // Open referral modal
-    if (referralModalBtn) {
-        referralModalBtn.addEventListener('click', function() {
-            referralModal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
+    referralModalBtns.forEach(function(referralModalBtn) {
+        referralModalBtn.addEventListener('click', function(event) {
+            event.preventDefault();
+            openModal(referralModal);
         });
-    }
+    });
     
     // Close modals
     const closeButtons = document.querySelectorAll('.close, .modal-close');
     closeButtons.forEach(button => {
         button.addEventListener('click', function() {
-            contactModal.style.display = 'none';
-            referralModal.style.display = 'none';
-            document.body.style.overflow = '';
+            closeModal(contactModal);
+            closeModal(referralModal);
         });
     });
     
     // Close modal when clicking outside
     window.addEventListener('click', function(e) {
         if (e.target === contactModal) {
-            contactModal.style.display = 'none';
-            document.body.style.overflow = '';
+            closeModal(contactModal);
         }
         if (e.target === referralModal) {
-            referralModal.style.display = 'none';
-            document.body.style.overflow = '';
+            closeModal(referralModal);
         }
     });
     
@@ -448,8 +497,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     contactForm.reset();
                     // Close modal after 2 seconds on success
                     setTimeout(() => {
-                        contactModal.style.display = 'none';
-                        document.body.style.overflow = '';
+                        closeModal(contactModal);
                     }, 2000);
                 }
             })
@@ -468,6 +516,32 @@ document.addEventListener('DOMContentLoaded', function() {
     // Referral Form Handling
     const referralForm = document.getElementById('referralForm');
     if (referralForm) {
+        function openReferralEmailFallback(formData) {
+            const lines = [
+                'New Referral Submission',
+                '',
+                'REFERRER INFORMATION:',
+                'Name: ' + (formData.get('referrerName') || ''),
+                'Email: ' + (formData.get('referrerEmail') || ''),
+                'Phone: ' + (formData.get('referrerPhone') || 'Not provided'),
+                'Organization: ' + (formData.get('referrerOrganization') || ''),
+                '',
+                'PARTICIPANT INFORMATION:',
+                'Name: ' + (formData.get('participantName') || ''),
+                'Age: ' + (formData.get('participantAge') || ''),
+                'Expected Release Date: ' + (formData.get('releaseDate') || ''),
+                'Current Facility: ' + (formData.get('facility') || 'Not specified'),
+                '',
+                'REFERRAL DETAILS:',
+                'Reason for Referral: ' + (formData.get('referralReason') || ''),
+                'Urgency Level: ' + (formData.get('urgency') || ''),
+                'Additional Notes: ' + (formData.get('additionalNotes') || 'None')
+            ];
+            const subject = encodeURIComponent('New Referral Submission - IRF');
+            const body = encodeURIComponent(lines.join('\n'));
+            window.location.href = 'mailto:foundation@incarcerationrestoration.org?subject=' + subject + '&body=' + body;
+        }
+
         // Get CSRF token
         fetch('csrf-token.php?ajax=1')
             .then(response => response.json())
@@ -506,15 +580,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     referralForm.reset();
                     // Close modal after 2 seconds on success
                     setTimeout(() => {
-                        referralModal.style.display = 'none';
-                        document.body.style.overflow = '';
+                        closeModal(referralModal);
                     }, 2000);
+                } else {
+                    openReferralEmailFallback(new FormData(referralForm));
                 }
             })
             .catch(error => {
                 messageDiv.style.display = 'block';
                 messageDiv.className = 'referral-message error';
-                messageDiv.textContent = 'An error occurred. Please try again or contact us directly.';
+                messageDiv.textContent = 'Email service is unavailable. Opening a prefilled referral email instead.';
+                openReferralEmailFallback(new FormData(referralForm));
             })
             .finally(() => {
                 submitButton.disabled = false;

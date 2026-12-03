@@ -1,6 +1,6 @@
 # Incarceration Restoration Foundation Website
 
-A modern, responsive website for the Incarceration Restoration Foundation (IRF), featuring a healing-centered reentry academy design with comprehensive support for young men transitioning from the Arizona Department of Corrections.
+A modern, responsive website for the Incarceration Restoration Foundation (IRF), featuring grant-facing reentry services copy for justice-involved individuals in Pima County, Arizona.
 
 ## 🎨 Design Features
 
@@ -21,31 +21,30 @@ A modern, responsive website for the Incarceration Restoration Foundation (IRF),
 ## 🚀 Key Features
 
 ### 1. Hero Section
-- **New Tagline**: "From Custody to Community; Welcome to the IRF Family"
+- **Tagline**: "From Incarceration to Opportunity"
 - **Video Background**: Dynamic video background with fallback gradient
-- **Call-to-Action**: Prominent buttons for engagement
+- **Call-to-Action**: Prominent referral and current services buttons
 
 ### 2. Mission & Values
-- **Three Core Values**: Creating Family, Supporting Recovery, Building Opportunity
+- **Formal Mission**: Grant-facing mission language focused on reentry, behavioral health, workforce readiness, case management, and mentorship
 - **Visual Icons**: FontAwesome icons with hover effects
 - **Clean Layout**: Card-based design with smooth animations
 
 ### 3. Programs & Impact
-- **Evidence-Based Outcomes**: Updated from "Evidence-Based Targets"
-- **Three-Phase Approach**: Clear progression from reentry to community campus
-- **Statistics Display**: Animated number counters
+- **Current Services**: Behavioral health coordination, workforce readiness, case management, peer support, life skills, and housing navigation
+- **Planned Initiatives**: Clearly labeled future campus, transitional housing, and vocational expansion items
+- **Documented Results**: Phase 1 metrics separated from broader program-model evidence
 
 ### 4. Infographics Section (NEW)
-- **Recidivism Reduction**: 80% reduction progress bar
-- **Education Success**: 75% completion circular chart
-- **Employment Rate**: 85% employment with $42K average salary
-- **Community Impact**: 500+ families served, 50+ partner organizations
-- **Animated Elements**: Progress bars, circular charts, and number counters
+- **Program Model Evidence**: Links to OJP and SAMHSA resources for CBT, Seeking Safety, and trauma-informed care
+- **Phase 1 Stability**: 6 participants housed and stabilized, 100% behavioral health enrollment
+- **Peer Mentorship**: 80%+ engagement in Phase 1
+- **Community Network**: 50+ partner organizations and estimated avoided reincarceration costs
 
 ### 5. Internal Ticket System (NEW)
-- **Referral Form**: Comprehensive intake system for DOJ/DOC referrals
+- **Referral Form**: Comprehensive intake system for ADCRR, probation/parole, court, provider, family, community, and self-referrals
 - **Email Integration**: Automatically opens email client with formatted data
-- **72-Hour Follow-up**: Built-in reminder for intake scheduling
+- **Voluntary Participation**: Referral copy clarifies that participation is voluntary
 - **Form Fields**:
   - Referrer information (name, email, phone, organization)
   - Participant details (name, age, release date, facility)
@@ -53,9 +52,14 @@ A modern, responsive website for the Incarceration Restoration Foundation (IRF),
   - Additional notes
 
 ### 6. Contact & Footer
-- **Updated Contact Info**: foundation@incarcerationrestoration.org
+- **Updated Contact Info**: incarcerationrestoration@gmail.com
 - **Phone**: (520) 403-5133
 - **Quick Links**: Easy navigation to all sections
+- **Stripe Donation Link**: Static-site-safe hosted Stripe Payment Link for customer-selected donation amounts. Use only a live IRF Payment Link before deployment; do not commit Stripe secret keys to the static site. The "Donate Securely" button (`#donate-stripe-link`) gets its link from `deploy.ps1 -DonationLink ...`.
+
+## 🚢 Deploy (Namecheap)
+
+`.\deploy.ps1 -DonationLink https://donate.stripe.com/... -SshUser <cPanel user>` scp's the public files to `~/public_html` on `server123-4.web-hosting.com:21098` with `~/.ssh/id_rsa_irf`, and checks the live page. One-time: import and authorize `id_rsa_irf.pub` in cPanel > SSH Access. It refuses to deploy while the donate button has no live Stripe link.
 
 ## 🔧 Technical Features
 
@@ -83,7 +87,7 @@ The website is fully responsive with:
 
 ## 🎯 Target Audience
 
-- **DOJ/DOC Personnel**: Referral system for strategic partnerships
+- **ADCRR and Community Supervision Personnel**: Referral system for strategic partnerships
 - **Nonprofit Organizations**: Partnership opportunities
 - **Volunteers**: Engagement and involvement
 - **Donors**: Support and funding opportunities
@@ -105,7 +109,7 @@ The website is fully responsive with:
 
 ## 📧 Contact Information
 
-- **Email**: foundation@incarcerationrestoration.org
+- **Email**: incarcerationrestoration@gmail.com
 - **Phone**: (520) 403-5133
 - **Website**: [Your domain here]
 

@@ -3,613 +3,422 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Incarceration Restoration Foundation - Building Bridges to Success</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Incarceration Restoration Foundation | Reentry Services in Pima County</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=1.0.13">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+        .nav-menu.active { display: flex; }
+        .nav-menu a.active { color: #F97316; }
+        .hero-title { color: #fff; text-shadow: 0 3px 30px rgba(0, 0, 0, 0.65); }
+        .hero-subtitle { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+        .hamburger-line { display: block; height: 2px; width: 22px; background: #152238; border-radius: 999px; transition: transform .2s ease, opacity .2s ease; }
+        .mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .mobile-menu-toggle.active .hamburger-line:nth-child(2) { opacity: 0; }
+        .mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .modal[style*="block"] { display: block; }
+        .contact-message.success, .referral-message.success { background: #10b981; color: white; }
+        .contact-message.error, .referral-message.error { background: #ef4444; color: white; }
+        .contact-message, .referral-message { border-radius: 0.75rem; margin-top: 1rem; padding: 0.9rem 1rem; }
+        .progress-fill { width: 0; }
+    </style>
     <script src="https://www.google.com/recaptcha/api.js?render=6LduHpwrAAAAALAKSODEJY2NUEm-DWnE57Tda-tI"></script>
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home">
-                    <img src="logo.png" alt="Incarceration Restoration Foundation" class="logo-image">
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#mission">Mission</a></li>
-                <li><a href="#programs">Programs</a></li>
-                <li><a href="#infographics">Impact & Data</a></li>
-                <li><a href="#contact" class="nav-cta">Get Involved</a></li>
-                <li><a href="#donate" class="nav-donate">Donate Now</a></li>
-                <li><a href="#" id="referralModalBtn" class="nav-refer">Refer</a></li>
-                
+<body class="bg-slate-50 text-slate-800 antialiased">
+    <nav class="navbar fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+            <a href="#home" class="flex items-center gap-3">
+                <img src="logo.png" alt="Incarceration Restoration Foundation" class="h-12 w-auto">
+                <span class="hidden text-sm font-extrabold leading-tight text-slate-900 sm:block">Incarceration<br>Restoration Foundation</span>
+            </a>
+            <ul class="nav-menu absolute left-4 right-4 top-[74px] hidden flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-700 shadow-xl shadow-slate-900/10 md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+                <li><a href="#home" class="block rounded-full px-3 py-2 hover:bg-orange-50 hover:text-orange-600">Home</a></li>
+                <li><a href="#mission" class="block rounded-full px-3 py-2 hover:bg-orange-50 hover:text-orange-600">Mission</a></li>
+                <li><a href="#serve" class="block rounded-full px-3 py-2 hover:bg-orange-50 hover:text-orange-600">Who We Serve</a></li>
+                <li><a href="#programs" class="block rounded-full px-3 py-2 hover:bg-orange-50 hover:text-orange-600">Programs</a></li>
+                <li><a href="#impact" class="block rounded-full px-3 py-2 hover:bg-orange-50 hover:text-orange-600">Impact</a></li>
+                <li><a href="#contact" class="block rounded-full px-3 py-2 hover:bg-orange-50 hover:text-orange-600">Get Involved</a></li>
+                <li><a href="#donate" class="block rounded-full bg-slate-900 px-4 py-2 text-white hover:bg-slate-700">Donate</a></li>
+                <li><a href="#" id="referralModalBtn" class="block rounded-full bg-orange-500 px-4 py-2 text-white hover:bg-orange-600">Refer</a></li>
             </ul>
-            <div class="mobile-menu-toggle">
+            <button class="mobile-menu-toggle flex flex-col gap-[5px] rounded-xl border border-slate-200 p-3 md:hidden" type="button" aria-label="Open navigation">
                 <span class="hamburger-line"></span>
                 <span class="hamburger-line"></span>
                 <span class="hamburger-line"></span>
-            </div>
+            </button>
         </div>
     </nav>
 
-    <!-- Hero Section with Video Background -->
-    <section id="home" class="hero">
-        <div class="hero-video-background">
-            <video autoplay muted loop playsinline webkit-playsinline id="heroVideo">
-                <source src="hero.mp4" type="video/mp4">
-                <!-- Fallback for video -->
-            </video>
-            <div class="video-overlay"></div>
-        </div>
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        <span class="title-line">From Custody to Community.</span>
-                        <span class="title-line highlight">Welcome to the IRF Family.</span>
+    <main>
+        <section id="home" class="hero relative min-h-[100svh] overflow-hidden bg-slate-900 pt-20 text-white">
+            <div class="absolute inset-0">
+                <video autoplay muted loop playsinline webkit-playsinline preload="auto" id="heroVideo" class="h-full w-full object-cover object-center opacity-55">
+                    <source src="hero.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay absolute inset-0 bg-white/10 md:bg-gradient-to-br md:from-slate-950 md:via-slate-900/85 md:to-orange-950/75"></div>
+            </div>
+            <div class="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl items-center px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+                <div class="max-w-4xl">
+                    <p class="hero-kicker mb-4 inline-flex rounded-full border border-orange-300/40 bg-orange-400/15 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-orange-100 sm:mb-5 sm:px-4 sm:text-sm sm:tracking-[0.18em]">Justice-informed reentry services</p>
+                    <h1 class="hero-title text-4xl font-extrabold leading-[1.04] tracking-normal sm:text-6xl lg:text-7xl">
+                        From Incarceration<br><span class="text-orange-300">to Opportunity.</span>
                     </h1>
-                    <p class="hero-subtitle">A reentry academy for young men ages 18–24, rooted in healing, housing, and hope.</p>
-                </div>
-                <div class="hero-buttons">
-                    <a href="#donate" class="btn-donate">Donate Now</a>
-                    <a href="#contact" class="btn-secondary">Support Our Mission</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mission Statement -->
-    <section id="mission" class="mission">
-        <div class="container">
-            <div class="mission-content">
-                <div class="mission-header">
-                    <h2>We Are Not Just an Academy<br>We Are a Family.</h2>
-                    <div class="mission-tagline">
-                        <p>IRF is a trauma-informed reentry academy offering housing, therapy, job training, and lifelong support. We believe every young man deserves a second chance and a seat at the table.</p>
+                    <p class="hero-subtitle mt-5 max-w-3xl text-base leading-7 text-slate-100 sm:mt-7 sm:text-xl sm:leading-8">The Incarceration Restoration Foundation provides wraparound reentry services for justice-involved transitional-age youth and adults in Pima County, Arizona.</p>
+                    <div class="hero-buttons mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
+                        <a href="#referrals" class="rounded-full bg-orange-500 px-6 py-3 text-center font-bold text-white shadow-lg shadow-orange-950/25 hover:bg-orange-600">Refer Someone</a>
+                        <a href="#programs" class="rounded-full border border-white/35 bg-white/10 px-6 py-3 text-center font-bold text-white backdrop-blur hover:bg-white/20">Current Services</a>
                     </div>
-                </div>
-
-
-                <div class="mission-values">
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-heart-pulse"></i>
+                    <div class="mt-7 grid max-w-3xl grid-cols-3 gap-2 sm:mt-10 sm:gap-3">
+                        <div class="rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur sm:p-4">
+                            <div class="text-lg font-extrabold text-orange-200 sm:text-2xl">Pima</div>
+                            <div class="mt-1 text-[11px] leading-4 text-slate-200 sm:text-sm">County</div>
                         </div>
-                        <div class="value-content">
-                            <h4>Recovery First</h4>
-                            <p>Our foundation is built on understanding that true transformation begins with healing. Through comprehensive recovery support, we address trauma, build resilience, and create pathways to lasting change.</p>
+                        <div class="rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur sm:p-4">
+                            <div class="text-lg font-extrabold text-orange-200 sm:text-2xl">18+</div>
+                            <div class="mt-1 text-[11px] leading-4 text-slate-200 sm:text-sm">Youth & adults</div>
                         </div>
-                        <div class="value-metrics">
-                            <span class="metric">24/7</span>
-                            <span class="metric-label">Support Available</span>
-                        </div>
-                    </div>
-
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-hands-holding-circle"></i>
-                        </div>
-                        <div class="value-content">
-                            <h4>Family-Centered</h4>
-                            <p>We create more than programs—we build family. Our approach includes annual IRF Galas, graduation ceremonies, and family-style meals involving volunteers, donors, partner organizations, and participants. We focus on natural supports, meaningful connections, and a community that stands together through every step of the journey.</p>
-                        </div>
-                        <div class="value-metrics">
-                            <span class="metric">500+</span>
-                            <span class="metric-label">Family Members Strong</span>
-                        </div>
-                    </div>
-
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-seedling"></i>
-                        </div>
-                        <div class="value-content">
-                            <h4>Growth Focused</h4>
-                            <p>Every individual has unlimited potential. Through education, skill development, and mentorship, we empower our members to discover their strengths and build sustainable futures.</p>
-                        </div>
-                        <div class="value-metrics">
-                            <span class="metric">85%</span>
-                            <span class="metric-label">Employment Success</span>
-                        </div>
-                    </div>
-
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-handshake-angle"></i>
-                        </div>
-                        <div class="value-content">
-                            <h4>Community Driven</h4>
-                            <p>Success is a community effort. We've built a powerful network of partners, volunteers, and alumni who work together to create opportunities and support lasting transformation.</p>
-                        </div>
-                        <div class="value-metrics">
-                            <span class="metric">50+</span>
-                            <span class="metric-label">Partner Organizations</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mission-cta">
-                    <div class="cta-text">
-                        <h3>Ready to Make a Difference?</h3>
-                        <p>Join us in creating lasting change. Whether you're a potential partner, volunteer, or supporter  your involvement matters.</p>
-                    </div>
-                    <div class="cta-buttons">
-                        <a href="#contact" class="btn-primary">Get Involved</a>
-                        <a href="#impact" class="btn-secondary">See Our Impact</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Program Pillars -->
-    <section class="pillars">
-        <div class="container">
-            <div class="pillars-grid">
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-house"></i>
-                    </div>
-                    <h3>Transitional Housing Built by Participants</h3>
-                    <p>Safe, sustainable living spaces constructed through hands-on trade training.</p>
-                    <div class="pillar-visual">
-                        <div class="visual-indicator">
-                            <i class="fas fa-hammer"></i>
-                            <i class="fas fa-hard-hat"></i>
-                            <i class="fas fa-toolbox"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3>Healing-Centered Behavioral Health</h3>
-                    <p>Trauma-informed individual and group therapy including CBT, MRT, Seeking Safety, and MRBP.</p>
-                    <div class="pillar-visual">
-                        <div class="visual-indicator">
-                            <i class="fas fa-brain"></i>
-                            <i class="fas fa-hands-holding"></i>
-                            <i class="fas fa-users"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>Workforce & Life Skills Development</h3>
-                    <p>CDL certification, trade skills, job placement, and financial literacy.</p>
-                    <div class="pillar-visual">
-                        <div class="visual-indicator">
-                            <i class="fas fa-truck"></i>
-                            <i class="fas fa-wrench"></i>
-                            <i class="fas fa-wallet"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-hands-holding"></i>
-                    </div>
-                    <h3>Family-Style Connection & Alumni Support</h3>
-                    <p>Weekly community dinners, annual family reunions and graduation, mentorship program, and ongoing support network.</p>
-                    <div class="pillar-visual">
-                        <div class="visual-indicator">
-                            <i class="fas fa-utensils"></i>
-                            <i class="fas fa-people-group"></i>
-                            <i class="fas fa-handshake"></i>
+                        <div class="rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur sm:p-4">
+                            <div class="text-lg font-extrabold text-orange-200 sm:text-2xl">50+</div>
+                            <div class="mt-1 text-[11px] leading-4 text-slate-200 sm:text-sm">Partners</div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Core Message -->
-    <section class="core-message">
-        <div class="container">
-            <div class="message-content">
-                <div class="message-header">
-                    <h2>Justice-Informed. Youth-Focused. Community-Rooted.</h2>
+        <section id="mission" class="bg-white py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+                    <div>
+                        <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-600">Mission</p>
+                        <h2 class="mt-4 text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl">Justice-Informed. Person-Centered. Community-Rooted.</h2>
+                    </div>
+                    <div class="space-y-6 text-lg leading-8 text-slate-600">
+                        <p>The Incarceration Restoration Foundation is a Tucson-based 501(c)(3) nonprofit organization dedicated to reducing recidivism and supporting successful community reintegration for justice-involved individuals, with a primary focus on transitional-age youth and young adults ages 18-24.</p>
+                        <p>Through evidence-based behavioral health services, workforce readiness programming, individualized case management, and sustained community mentorship, IRF equips participants with the skills, support, and connections necessary for long-term stability.</p>
+                    </div>
                 </div>
-                <div class="message-body">
-                    <p>IRF blends lived experience, neuroscience, and wraparound care to disrupt cycles and restore futures.</p>
-                </div>
-                <div class="message-visual">
-                    <div class="visual-element">
-                        <i class="fas fa-scale-balanced"></i>
-                        <span>Justice-Informed</span>
-                    </div>
-                    <div class="visual-element">
-                        <i class="fas fa-seedling"></i>
-                        <span>Youth-Focused</span>
-                    </div>
-                    <div class="visual-element">
-                        <i class="fas fa-tree"></i>
-                        <span>Community-Rooted</span>
-                    </div>
+                <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+                    <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                        <i class="fa-solid fa-heart-pulse text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Healing-Centered</h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600">A trauma-informed framework that honors each participant's capacity for growth and dignity.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                        <i class="fa-solid fa-brain text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Evidence-Based</h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600">Programming includes MRT, Cognitive Behavioral Intervention, Seeking Safety, and MRBP.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                        <i class="fa-solid fa-route text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Coordinated</h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600">Case management aligns behavioral health, housing, benefits, mentoring, and supervision needs.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                        <i class="fa-solid fa-handshake-angle text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Connected</h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600">IRF coordinates with ADCRR, Pima County agencies, providers, employers, and housing partners.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Funder Invitation -->
-    <section class="funder-invitation">
-        <div class="container">
-            <div class="invitation-content">
-                <div class="invitation-text">
-                    <h2>You Don't Just Fund a Program<br>You Invest in Transformation.</h2>
-                    <p>Your support brings young men home, restores their futures, and strengthens our community.</p>
+        <section id="serve" class="bg-slate-900 py-24 text-white">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-300">Who IRF Serves</p>
+                    <h2 class="mt-4 text-4xl font-extrabold sm:text-5xl">Inclusive reentry support in Pima County.</h2>
+                    <p class="mt-5 text-lg leading-8 text-slate-300">IRF provides services to justice-involved individuals in Pima County, Arizona, with primary program delivery in Tucson.</p>
                 </div>
-                <div class="invitation-metrics">
-                    <div class="metric-item">
-                        <div class="metric-icon">
-                            <i class="fas fa-home"></i>
-                        </div>
-                        <span class="metric-label">Bringing Men Home</span>
-                    </div>
-                    <div class="metric-item">
-                        <div class="metric-icon">
-                            <i class="fas fa-arrow-trend-up"></i>
-                        </div>
-                        <span class="metric-label">Restoring Futures</span>
-                    </div>
-                    <div class="metric-item">
-                        <div class="metric-icon">
-                            <i class="fas fa-handshake-simple"></i>
-                        </div>
-                        <span class="metric-label">Strengthening Community</span>
-                    </div>
+                <div class="mt-12 grid gap-5 lg:grid-cols-3">
+                    <article class="rounded-3xl border border-white/10 bg-white/10 p-7">
+                        <i class="fa-solid fa-user-clock text-2xl text-orange-300"></i>
+                        <h3 class="mt-5 text-xl font-bold">Transitional-Age Youth</h3>
+                        <p class="mt-3 leading-7 text-slate-300">Individuals ages 18-24 transitioning from incarceration or juvenile detention.</p>
+                    </article>
+                    <article class="rounded-3xl border border-white/10 bg-white/10 p-7">
+                        <i class="fa-solid fa-scale-balanced text-2xl text-orange-300"></i>
+                        <h3 class="mt-5 text-xl font-bold">Adults Under Supervision</h3>
+                        <p class="mt-3 leading-7 text-slate-300">Adults of any age who are under community supervision or recently released from a correctional facility.</p>
+                    </article>
+                    <article class="rounded-3xl border border-white/10 bg-white/10 p-7">
+                        <i class="fa-solid fa-house-user text-2xl text-orange-300"></i>
+                        <h3 class="mt-5 text-xl font-bold">Elevated Reentry Need</h3>
+                        <p class="mt-3 leading-7 text-slate-300">Individuals at elevated risk due to housing instability, behavioral health needs, or limited employment history.</p>
+                    </article>
                 </div>
-                <div class="invitation-cta">
-                    <a href="#contact" class="btn-primary">Partner With Us</a>
-                    <a href="#impact" class="btn-secondary">See Our Impact</a>
+                <div class="mt-10 rounded-3xl border border-white/10 bg-white/10 p-7 text-slate-300">
+                    <p><strong class="text-white">Referral sources:</strong> Probation and parole officers, ADCRR, courts, defense attorneys, family members, community organizations, hospitals, behavioral health providers, and self-referrals.</p>
+                    <p class="mt-4"><strong class="text-white">Non-discrimination:</strong> IRF serves all genders and does not discriminate on the basis of race, color, national origin, religion, sex, sexual orientation, gender identity, disability, or age.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Vision & Impact -->
-    <section id="programs" class="vision">
-        <div class="container">
-            <div class="vision-header">
-                <div class="vision-text">
-                    <h2>Arizona-Wide Impact</h2>
-                    <p class="vision-statement">IRF serves young men transitioning from Arizona Department of Corrections facilities statewide, with a focus on Tucson and Pima County. Whether they're from Yuma, Phoenix, Tucson, or anywhere in Arizona, we provide the support systems and recovery community they need to succeed.</p>
+        <section id="programs" class="bg-slate-50 py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                    <div class="max-w-3xl">
+                        <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-600">Current Services</p>
+                        <h2 class="mt-4 text-4xl font-extrabold text-slate-900 sm:text-5xl">What IRF operates today.</h2>
+                    </div>
+                    <a href="#referrals" class="rounded-full bg-slate-900 px-6 py-3 text-center font-bold text-white hover:bg-slate-700">Start a Referral</a>
                 </div>
-                <div class="vision-stats">
-                    <h3>Evidence-Based Outcomes</h3>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-number" data-non-numeric="true">30-60%</span>
-                            <span class="stat-label">Recidivism Reduction</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-non-numeric="true">18-24</span>
-                            <span class="stat-label">Target Age Range</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number"  data-non-numeric="true">12</span>
-                            <span class="stat-label">Months of Support</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-non-numeric="true">Arizona</span>
-                            <span class="stat-label">Statewide Service</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="phase-cards">
-                <div class="phase-card">
-                    <div class="phase-number">1</div>
-                    <div class="phase-content">
-                        <h4>Recovery-Focused Reentry (2025)</h4>
-                        <p>Comprehensive support including housing navigation, AHCCCS enrollment, workforce partnerships, and recovery-centered community building for sustainable success.</p>
-                    </div>
-                </div>
-                <div class="phase-card">
-                    <div class="phase-number">2</div>
-                    <div class="phase-content">
-                        <h4>Community Campus (2026+)</h4>
-                        <p>Transitional housing community built by participants, comprehensive trade training, and supportive family environment with 24/7 wraparound care.</p>
-                    </div>
-                </div>
-                <div class="phase-card">
-                    <div class="phase-number">3</div>
-                    <div class="phase-content">
-                        <h4>Youth Thrive Framework</h4>
-                        <p>Supporting young adults aging out of Department of Child Services who enter corrections, providing the natural family supports and community connections they've never had.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Phase 1 Stats -->
-            <div class="phase-stats">
-                <h3>Phase 1 Success Indicators (2025)</h3>
-                <div class="stats-highlights">
-                    <div class="highlight-item">
-                        <span class="highlight-number">6</span>
-                        <span class="highlight-label">Participants Housed & Stabilized</span>
-                    </div>
-                    <div class="highlight-item">
-                        <span class="highlight-number">100%</span>
-                        <span class="highlight-label">Intake into Behavioral Healthcare</span>
-                    </div>
-                    <div class="highlight-item">
-                        <span class="highlight-number">80%+</span>
-                        <span class="highlight-label">Peer Mentorship Engagement</span>
-                    </div>
-                    <div class="highlight-item">
-                        <span class="highlight-number">$186K+</span>
-                        <span class="highlight-label">Saved in Reincarceration Costs</span>
-                    </div>
-                </div>
-                <div class="outcomes-list">
-                    <h4>Additional Outcomes:</h4>
-                    <ul>
-                        <li>Safer neighborhoods</li>
-                        <li>Higher employment rates</li>
-                        <li>Lower burden on emergency services</li>
-                    </ul>
+                <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    <article class="rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <i class="fa-solid fa-heart-pulse text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Behavioral Health Coordination</h3>
+                        <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                            <li>Moral Reconation Therapy</li>
+                            <li>Cognitive Behavioral Intervention</li>
+                            <li>Seeking Safety and MRBP</li>
+                            <li>AHCCCS enrollment support</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <i class="fa-solid fa-briefcase text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Workforce Readiness</h3>
+                        <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                            <li>Career assessment</li>
+                            <li>Resume and interview coaching</li>
+                            <li>Financial literacy</li>
+                            <li>Employment retention follow-up</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <i class="fa-solid fa-route text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Reentry Navigation</h3>
+                        <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                            <li>Reentry planning</li>
+                            <li>Benefits enrollment and ID recovery</li>
+                            <li>Probation/parole coordination</li>
+                            <li>Transportation and crisis support</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <i class="fa-solid fa-hands-holding text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Mentoring and Peer Support</h3>
+                        <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                            <li>Weekly one-on-one check-ins</li>
+                            <li>Group peer support</li>
+                            <li>Alumni engagement</li>
+                            <li>Long-term connection beyond exit</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <i class="fa-solid fa-seedling text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Life Skills Development</h3>
+                        <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                            <li>Communication and conflict resolution</li>
+                            <li>Parenting and family strengthening</li>
+                            <li>Budgeting and household management</li>
+                            <li>Health, wellness, and civic engagement</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <i class="fa-solid fa-house-circle-check text-2xl text-orange-600"></i>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Housing Navigation</h3>
+                        <p class="mt-4 text-sm leading-6 text-slate-600">IRF connects participants to housing providers, TPCH, and the Pima County Continuum of Care. IRF does not currently operate its own residential facility.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Infographics Section -->
-    <section id="infographics" class="infographics">
-        <div class="container">
-            <div class="section-header">
-                <h2>Impact Data & Insights</h2>
-                <p class="section-subtitle">The numbers tell our story</p>
+        <section id="planned" class="bg-white py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-600">Planned Initiatives</p>
+                    <h2 class="mt-4 text-4xl font-extrabold text-slate-900 sm:text-5xl">What's coming next.</h2>
+                    <p class="mt-5 text-lg leading-8 text-slate-600">These initiatives are in planning or early development and are contingent on funding and partnership development.</p>
+                </div>
+                <div class="mt-12 grid gap-5 lg:grid-cols-3">
+                    <article class="rounded-3xl border border-slate-200 p-7">
+                        <span class="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange-600">2026+</span>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Community Campus and Transitional Housing</h3>
+                        <p class="mt-3 leading-7 text-slate-600">A participant-built transitional housing community integrating construction trade training with supported transitional living.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-200 p-7">
+                        <span class="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange-600">In Development</span>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Expanded Vocational and Trade Training</h3>
+                        <p class="mt-3 leading-7 text-slate-600">Partnerships to expand access to commercial driving, construction trades, and other high-wage vocational pathways.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-200 p-7">
+                        <span class="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange-600">Planned</span>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">Youth Transitions Program</h3>
+                        <p class="mt-3 leading-7 text-slate-600">Specialized services for young adults aging out of foster care and child welfare systems who are at elevated risk of justice involvement.</p>
+                    </article>
+                </div>
             </div>
-            
-            <div class="infographics-grid">
-                <div class="infographic-card">
-                    <div class="infographic-icon">
-                        <i class="fas fa-chart-line"></i>
+        </section>
+
+        <section id="impact" class="bg-orange-50 py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-600">Impact</p>
+                    <h2 class="mt-4 text-4xl font-extrabold text-slate-900 sm:text-5xl">Documented early results, clear evidence base.</h2>
+                    <p class="mt-5 text-lg leading-8 text-slate-600">IRF separates organizational results from program-model evidence and reports only documented early-program data.</p>
+                </div>
+                <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+                    <div class="infographic-card rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <div class="impact-number text-4xl font-extrabold text-orange-600">6</div>
+                        <p class="mt-3 font-bold text-slate-900">Participants housed and stabilized</p>
                     </div>
-                    <div class="infographic-content">
-                        <h3>Recidivism Reduction</h3>
-                        <div class="progress-bar">
-                            <div class="progress-fill" data-percentage="80"></div>
+                    <div class="infographic-card rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <div class="impact-number text-4xl font-extrabold text-orange-600">100%</div>
+                        <p class="mt-3 font-bold text-slate-900">Behavioral health enrollment</p>
+                    </div>
+                    <div class="infographic-card rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <div class="impact-number text-4xl font-extrabold text-orange-600">80%+</div>
+                        <p class="mt-3 font-bold text-slate-900">Peer mentorship engagement</p>
+                        <div class="mt-5 h-2 overflow-hidden rounded-full bg-orange-100">
+                            <div class="progress-fill h-full rounded-full bg-orange-500" data-percentage="80"></div>
                         </div>
-                        <p>80% reduction in recidivism rates for program participants</p>
+                    </div>
+                    <div class="infographic-card rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <div class="impact-number text-4xl font-extrabold text-orange-600">$186K+</div>
+                        <p class="mt-3 font-bold text-slate-900">Estimated avoided reincarceration costs</p>
                     </div>
                 </div>
-                
-                <div class="infographic-card">
-                    <div class="infographic-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="infographic-content">
-                        <h3>Education Success</h3>
-                        <div class="circular-progress">
-                            <svg viewBox="0 0 36 36">
-                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                            </svg>
-                            <div class="percentage">75%</div>
-                        </div>
-                        <p>75% of participants complete educational programs</p>
+                <div class="mt-8 rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                    <h3 class="text-xl font-bold text-slate-900">Program Model Evidence Base</h3>
+                    <div class="mt-5 grid gap-4 text-sm leading-6 text-slate-600 md:grid-cols-3">
+                        <p><a class="font-bold text-orange-600" href="https://www.ojp.gov/library/publications/cognitive-behavioral-therapy-evidence-based-intervention-offenders" target="_blank" rel="noopener noreferrer">OJP describes CBT</a> as an evidence-based intervention for justice-involved people.</p>
+                        <p><a class="font-bold text-orange-600" href="https://www.samhsa.gov/resource/dbhis/seeking-safety" target="_blank" rel="noopener noreferrer">SAMHSA identifies Seeking Safety</a> as an evidence-based treatment for trauma, PTSD, and substance misuse.</p>
+                        <p><a class="font-bold text-orange-600" href="https://www.samhsa.gov/mental-health/trauma-violence/trauma-informed-approaches-programs" target="_blank" rel="noopener noreferrer">SAMHSA trauma-informed care</a> emphasizes safety, trust, collaboration, and empowerment.</p>
                     </div>
                 </div>
-                
-                <div class="infographic-card">
-                    <div class="infographic-icon">
-                        <i class="fas fa-briefcase"></i>
+            </div>
+        </section>
+
+        <section id="referrals" class="bg-white py-24">
+            <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+                <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-600">Referral</p>
+                <h2 class="mt-4 text-4xl font-extrabold text-slate-900 sm:text-5xl">Refer Someone to IRF</h2>
+                <p class="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">IRF accepts referrals from probation and parole officers, correctional case managers, courts, behavioral health providers, family members, community organizations, and self-referrals.</p>
+                <div class="mt-9 rounded-3xl bg-slate-50 p-7 text-left shadow-xl shadow-slate-900/10">
+                    <p class="leading-7 text-slate-600">Include the individual's name and contact information or consent to share, current supervision status, primary needs, and the referring agency or individual. Participation in IRF programs is voluntary.</p>
+                    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                        <button class="referral-trigger rounded-full bg-orange-500 px-6 py-3 font-bold text-white hover:bg-orange-600" type="button">Submit Referral</button>
+                        <a class="rounded-full border border-slate-300 px-6 py-3 text-center font-bold text-slate-900 hover:border-orange-500 hover:text-orange-600" href="tel:+15204035133">Call (520) 403-5133</a>
                     </div>
-                    <div class="infographic-content">
-                        <h3>Employment Rate</h3>
-                        <div class="employment-stats">
-                            <div class="stat-circle">
-                                <span class="stat-number">85%</span>
-                                <span class="stat-label">Employed</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="donate" class="bg-slate-900 py-24 text-white">
+            <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:px-8">
+                <div>
+                    <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-300">Donate</p>
+                    <h2 class="mt-4 text-4xl font-extrabold sm:text-5xl">Support reentry work that is grounded and accountable.</h2>
+                    <p class="mt-5 text-lg leading-8 text-slate-300">Your contribution supports evidence-based programming, case management, workforce readiness, behavioral health coordination, and community connection for individuals working hard to build stable lives.</p>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-white/10 p-7 shadow-xl shadow-slate-900/10 backdrop-blur">
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="rounded-2xl bg-white/10 p-4">
+                            <div class="font-extrabold text-orange-200">501(c)(3)</div>
+                            <div class="mt-1 text-xs text-slate-300">Nonprofit</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 p-4">
+                            <div class="font-extrabold text-orange-200">Tax</div>
+                            <div class="mt-1 text-xs text-slate-300">Deductible</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 p-4">
+                            <div class="font-extrabold text-orange-200">Pima</div>
+                            <div class="mt-1 text-xs text-slate-300">County</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex flex-col gap-3">
+                        <a id="donate-stripe-link" href="https://donate.stripe.com/28E3coapn4R68l0gyz7wA00" target="_blank" rel="noopener noreferrer" class="rounded-full bg-orange-500 px-6 py-3 text-center font-bold text-white hover:bg-orange-600"><i class="fas fa-lock mr-2" aria-hidden="true"></i>Donate Securely</a>
+                        <a href="tel:+15204035133" class="rounded-full border border-white/30 px-6 py-3 text-center font-bold text-white hover:bg-white/10">Call to Donate</a>
+                    </div>
+                    <p class="mt-5 text-sm leading-6 text-slate-300">Choose any amount on Stripe's secure checkout. You'll get an emailed receipt for your tax-deductible gift.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="bg-slate-50 py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+                    <div>
+                        <p class="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-600">Partner</p>
+                        <h2 class="mt-4 text-4xl font-extrabold text-slate-900 sm:text-5xl">Partner With IRF</h2>
+                        <p class="mt-5 text-lg leading-8 text-slate-600">IRF builds partnerships with employers, workforce organizations, behavioral health providers, housing agencies, faith communities, and civic organizations committed to successful reentry and community safety.</p>
+                    </div>
+                    <div class="rounded-3xl bg-white p-7 shadow-xl shadow-slate-900/10">
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div class="rounded-2xl bg-slate-50 p-5">
+                                <h3 class="font-bold text-slate-900">Employment Partners</h3>
+                                <p class="mt-2 text-sm leading-6 text-slate-600">Connect with job-ready candidates and receive ongoing employment support.</p>
                             </div>
-                            <div class="stat-circle">
-                                <span class="stat-number">$42K</span>
-                                <span class="stat-label">Avg Salary</span>
+                            <div class="rounded-2xl bg-slate-50 p-5">
+                                <h3 class="font-bold text-slate-900">Volunteers</h3>
+                                <p class="mt-2 text-sm leading-6 text-slate-600">Screened and trained volunteers support workforce development, legal services, financial coaching, and mentorship.</p>
                             </div>
                         </div>
-                        <p>85% employment rate with average salary of $42,000</p>
-                    </div>
-                </div>
-                
-                <div class="infographic-card">
-                    <div class="infographic-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="infographic-content">
-                        <h3>Community Impact</h3>
-                        <div class="impact-numbers">
-                            <div class="impact-item">
-                                <span class="impact-number">500+</span>
-                                <span class="impact-label">Families Served</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-number">50+</span>
-                                <span class="impact-label">Partner Organizations</span>
-                            </div>
+                        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                            <button id="contactModalBtn" class="rounded-full bg-slate-900 px-6 py-3 font-bold text-white hover:bg-slate-700" type="button">Get Involved</button>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=incarcerationrestoration@gmail.com&su=IRF%20Inquiry&body=Hello%20IRF%2C%0A%0AI%20would%20like%20to%20connect%20about%3A%0A%0AName%3A%0APhone%3A%0AMessage%3A" target="_blank" rel="noopener noreferrer" class="rounded-full border border-slate-300 px-6 py-3 text-center font-bold text-slate-900 hover:border-orange-500 hover:text-orange-600">Email IRF</a>
                         </div>
-                        <p>Supporting over 500 families through 50+ partner organizations</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-
-    <!-- Internal Ticket System -->
-    <!-- Referral Section -->
-    <section id="referrals" class="referrals">
-        <div class="container">
-            <div class="section-header">
-                <h2>Submit Referrals</h2>
-                <p class="section-subtitle">For referrals from DOJ/DOC, families, churches, and community organizations</p>
-            </div>
-            <div class="referral-cta">
-                <p>Ready to refer someone to IRF? Our team will follow up within 72 hours to schedule intake.</p>
-                <button id="referralModalBtn" class="btn-primary">Submit Referral</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Donation Section -->
-    <section id="donate" class="donation">
-        <div class="container">
-            <div class="donation-content">
-                <h2>Support Our Mission</h2>
-                <p>Your donation directly supports young men transitioning from incarceration to community. Every dollar helps provide housing, therapy, job training, and lifelong support for those who need it most.</p>
-                <div class="donation-stats">
-                    <div class="donation-stat">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Goes to Programs</span>
-                    </div>
-                    <div class="donation-stat">
-                        <span class="stat-number">501(c)(3)</span>
-                        <span class="stat-label">Tax Deductible</span>
-                    </div>
-                    <div class="donation-stat">
-                        <span class="stat-number">85%</span>
-                        <span class="stat-label">Success Rate</span>
+    <footer class="bg-slate-950 py-12 text-slate-300">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-10 md:grid-cols-4">
+                <div class="md:col-span-2">
+                    <h3 class="text-xl font-extrabold text-white">Incarceration Restoration Foundation</h3>
+                    <p class="mt-3 max-w-xl leading-7">Providing reentry services, workforce readiness, and behavioral health support for justice-involved individuals in Pima County.</p>
+                    <p class="mt-3 font-semibold text-orange-200">From incarceration to opportunity, one person at a time.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white">Contact</h4>
+                    <p class="mt-3">foundation@incarcerationrestoration.org</p>
+                    <p>(520) 403-5133</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white">Affiliates</h4>
+                    <div class="mt-4 flex items-center gap-3">
+                        <img src="grmlogo.png" alt="Gospel Rescue Mission" class="h-12 rounded bg-white p-1">
+                        <img src="pima-county-logo-png_seeklogo-541029.png" alt="Pima County" class="h-12 rounded bg-white p-1">
+                        <img src="tpch.png" alt="TPCH" class="h-12 rounded bg-white p-1">
                     </div>
                 </div>
-                <div class="donation-buttons">
-                    <a href="mailto:foundation@incarcerationrestoration.org?subject=Donation%20Inquiry" class="btn-donate-large">Make a Donation</a>
-                    <a href="tel:+1 (520) 403-5133" class="btn-secondary">Call to Donate</a>
-                </div>
-                <div class="donation-info">
-                    <p><i class="fas fa-heart"></i> Every donation helps break the cycle of recidivism | <i class="fas fa-certificate"></i> 501(c)(3) Non-Profit Organization</p>
-                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section id="contact" class="cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Partner With Us</h2>
-                <p>Help us break the cycle of recidivism for young men across Arizona. Whether you're interested in funding, partnerships, referrals, or volunteer opportunities, we're building a community committed to recovery and second chances.</p>
-                
-                <div class="cta-buttons">
-                    <button id="contactModalBtn" class="btn-primary">Get Involved</button>
-                    <a href="tel:+1 (520) 403-5133" class="btn-secondary">Call Us Today</a>
-                </div>
-                
-                <div class="contact-info">
-                    <p><i class="fas fa-envelope"></i> foundation@incarcerationrestoration.org | <i class="fas fa-phone"></i> (520) 403-5133</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Divider Section -->
-    <section class="divider-section">
-        <div class="container">
-            <div class="divider-content">
-                <div class="divider-logo">
-                    <img src="circle.png" alt="IRF Logo" class="divider-circle">
-                </div>
-                <div class="divider-text">
-                    <h3>RESTORATION THROUGH<br>HOUSING, HEALING, AND<br>OPPORTUNITY</h3>
-                </div>
-                <div class="divider-logo">
-                    <img src="circle.png" alt="IRF Logo" class="divider-circle">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Incarceration Restoration Foundation</h3>
-                    <p>From custody to community; welcome to the IRF family. Empowering young men through restitution, accountability, and opportunity.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#mission">Our Mission</a></li>
-                        <li><a href="#programs">Programs</a></li>
-                        <li><a href="#impact">Impact</a></li>
-                        <li><a href="#infographics">Data</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Get Involved</h4>
-                    <ul>
-                        <li><a href="#ticket-system">Submit Referral</a></li>
-                        <li><a href="#">Volunteer</a></li>
-                        <li><a href="#donate">Donate</a></li>
-                        <li><a href="#">Partner With Us</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Support Our Mission</h4>
-                    <a href="#donate" class="btn-donate-footer">Donate Now</a>
-                    <p class="footer-donation-text">Help us break the cycle of recidivism</p>
-                </div>
-            </div>
-            <div class="footer-partners">
-                <h4>Our Affiliates</h4>
-                <div class="partner-logos">
-                    <a href="https://grmtucson.com/" target="_blank" rel="noopener noreferrer">
-                        <img src="grmlogo.png" alt="Gospel Rescue Mission" class="partner-logo">
-                    </a>
-                    <a href="https://www.pima.gov/" target="_blank" rel="noopener noreferrer">
-                        <img src="pima-county-logo-png_seeklogo-541029.png" alt="Pima County" class="partner-logo">
-                    </a>
-                    <a href="https://tpch.net/" target="_blank" rel="noopener noreferrer">
-                        <img src="tpch.png" alt="tpch" class="partner-logo">
-                    </a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Incarceration Restoration Foundation. All rights reserved. | 501(c)(3) Non-Profit Organization</p>
-            </div>
+            <div class="mt-10 border-t border-white/10 pt-6 text-sm text-slate-500">&copy; 2026 Incarceration Restoration Foundation. All rights reserved. | 501(c)(3) nonprofit organization</div>
         </div>
     </footer>
 
-    <!-- Contact Modal -->
-    <div id="contactModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Partner With Us</h2>
-                <span class="close">&times;</span>
+    <div id="contactModal" class="modal hidden fixed inset-0 z-[80] overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-sm">
+        <div class="modal-content mx-auto my-10 max-w-3xl rounded-3xl bg-white shadow-xl shadow-slate-900/10">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <h2 class="text-2xl font-extrabold text-slate-900">Partner With Us</h2>
+                <button class="close text-3xl leading-none text-slate-400 hover:text-slate-900" type="button">&times;</button>
             </div>
-            <form id="contactForm" class="contact-form">
-                <div class="form-row">
+            <form id="contactForm" class="contact-form space-y-5 p-6">
+                <div class="grid gap-5 sm:grid-cols-2">
                     <div class="form-group">
-                        <label for="contact_name">Your Name *</label>
-                        <input type="text" id="contact_name" name="contact_name" required>
+                        <label for="contact_name" class="mb-2 block text-sm font-bold text-slate-700">Your Name *</label>
+                        <input type="text" id="contact_name" name="contact_name" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                     <div class="form-group">
-                        <label for="contact_email">Email Address *</label>
-                        <input type="email" id="contact_email" name="contact_email" required>
+                        <label for="contact_email" class="mb-2 block text-sm font-bold text-slate-700">Email Address *</label>
+                        <input type="email" id="contact_email" name="contact_email" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                 </div>
-                
-                <div class="form-row">
+                <div class="grid gap-5 sm:grid-cols-2">
                     <div class="form-group">
-                        <label for="contact_phone">Phone Number</label>
-                        <input type="tel" id="contact_phone" name="contact_phone">
+                        <label for="contact_phone" class="mb-2 block text-sm font-bold text-slate-700">Phone Number</label>
+                        <input type="tel" id="contact_phone" name="contact_phone" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                     <div class="form-group">
-                        <label for="contact_type">Interest Type *</label>
-                        <select id="contact_type" name="contact_type" required>
+                        <label for="contact_type" class="mb-2 block text-sm font-bold text-slate-700">Interest Type *</label>
+                        <select id="contact_type" name="contact_type" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                             <option value="">Select Interest</option>
                             <option value="Funding">Funding/Donations</option>
                             <option value="Partnership">Partnership</option>
@@ -619,115 +428,107 @@
                         </select>
                     </div>
                 </div>
-                
                 <div class="form-group">
-                    <label for="contact_message">Message *</label>
-                    <textarea id="contact_message" name="contact_message" rows="4" required placeholder="Tell us how you'd like to partner with us..."></textarea>
+                    <label for="contact_message" class="mb-2 block text-sm font-bold text-slate-700">Message *</label>
+                    <textarea id="contact_message" name="contact_message" rows="4" required placeholder="Tell us how you'd like to partner with us..." class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100"></textarea>
                 </div>
-                
                 <input type="hidden" id="contact_csrf_token" name="csrf_token" value="">
-                
-                <div class="form-buttons">
-                    <button type="submit" class="btn-primary">Send Message</button>
-                    <button type="button" class="btn-secondary modal-close">Cancel</button>
+                <div class="form-buttons flex flex-col gap-3 sm:flex-row">
+                    <button type="submit" class="rounded-full bg-slate-900 px-6 py-3 font-bold text-white hover:bg-slate-700">Send Message</button>
+                    <button type="button" class="modal-close rounded-full border border-slate-300 px-6 py-3 font-bold text-slate-900 hover:border-orange-500 hover:text-orange-600">Cancel</button>
                 </div>
-                
                 <div id="contact-message" class="contact-message" style="display: none;"></div>
             </form>
         </div>
     </div>
 
-    <!-- Referral Modal -->
-    <div id="referralModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Submit Referral</h2>
-                <span class="close">&times;</span>
+    <div id="referralModal" class="modal hidden fixed inset-0 z-[80] overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-sm">
+        <div class="modal-content mx-auto my-10 max-w-4xl rounded-3xl bg-white shadow-xl shadow-slate-900/10">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <h2 class="text-2xl font-extrabold text-slate-900">Submit Referral</h2>
+                <button class="close text-3xl leading-none text-slate-400 hover:text-slate-900" type="button">&times;</button>
             </div>
-            <form id="referralForm" class="referral-form">
-                <div class="form-row">
+            <form id="referralForm" class="referral-form space-y-5 p-6">
+                <div class="grid gap-5 sm:grid-cols-2">
                     <div class="form-group">
-                        <label for="referrerName">Referrer Name *</label>
-                        <input type="text" id="referrerName" name="referrerName" required>
+                        <label for="referrerName" class="mb-2 block text-sm font-bold text-slate-700">Referrer Name *</label>
+                        <input type="text" id="referrerName" name="referrerName" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                     <div class="form-group">
-                        <label for="referrerEmail">Referrer Email *</label>
-                        <input type="email" id="referrerEmail" name="referrerEmail" required>
+                        <label for="referrerEmail" class="mb-2 block text-sm font-bold text-slate-700">Referrer Email *</label>
+                        <input type="email" id="referrerEmail" name="referrerEmail" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                 </div>
-                
-                <div class="form-row">
+                <div class="grid gap-5 sm:grid-cols-2">
                     <div class="form-group">
-                        <label for="referrerPhone">Referrer Phone</label>
-                        <input type="tel" id="referrerPhone" name="referrerPhone">
+                        <label for="referrerPhone" class="mb-2 block text-sm font-bold text-slate-700">Referrer Phone</label>
+                        <input type="tel" id="referrerPhone" name="referrerPhone" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                     <div class="form-group">
-                        <label for="referrerOrganization">Organization *</label>
-                        <select id="referrerOrganization" name="referrerOrganization" required>
+                        <label for="referrerOrganization" class="mb-2 block text-sm font-bold text-slate-700">Organization *</label>
+                        <select id="referrerOrganization" name="referrerOrganization" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                             <option value="">Select Organization</option>
-                            <option value="DOJ">Department of Justice</option>
-                            <option value="DOC">Department of Corrections</option>
+                            <option value="ADCRR">Arizona Department of Corrections, Rehabilitation and Reentry</option>
                             <option value="Probation">Probation Department</option>
+                            <option value="Parole">Parole Officer</option>
                             <option value="Court">Court System</option>
+                            <option value="Behavioral Health">Behavioral Health Provider</option>
+                            <option value="Family">Family Member</option>
                             <option value="Nonprofit">Nonprofit Organization</option>
+                            <option value="Self">Self-Referral</option>
                             <option value="Other">Other</option>
                         </select>
                     </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="participantName">Participant Name *</label>
-                    <input type="text" id="participantName" name="participantName" required>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="participantAge">Age *</label>
-                        <input type="number" id="participantAge" name="participantAge" min="18" max="24" required>
+                <div class="grid gap-5 sm:grid-cols-3">
+                    <div class="form-group sm:col-span-2">
+                        <label for="participantName" class="mb-2 block text-sm font-bold text-slate-700">Participant Name *</label>
+                        <input type="text" id="participantName" name="participantName" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                     <div class="form-group">
-                        <label for="releaseDate">Expected Release Date *</label>
-                        <input type="date" id="releaseDate" name="releaseDate" required>
+                        <label for="participantAge" class="mb-2 block text-sm font-bold text-slate-700">Age *</label>
+                        <input type="number" id="participantAge" name="participantAge" min="18" max="120" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
                     </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="facility">Current Facility</label>
-                    <input type="text" id="facility" name="facility" placeholder="e.g., Arizona State Prison Complex">
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="form-group">
+                        <label for="releaseDate" class="mb-2 block text-sm font-bold text-slate-700">Expected Release Date *</label>
+                        <input type="date" id="releaseDate" name="releaseDate" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
+                    </div>
+                    <div class="form-group">
+                        <label for="facility" class="mb-2 block text-sm font-bold text-slate-700">Current Facility</label>
+                        <input type="text" id="facility" name="facility" placeholder="e.g., Arizona State Prison Complex" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
+                    </div>
                 </div>
-                
                 <div class="form-group">
-                    <label for="referralReason">Reason for Referral *</label>
-                    <textarea id="referralReason" name="referralReason" rows="4" required placeholder="Please describe why this individual would benefit from IRF services..."></textarea>
+                    <label for="referralReason" class="mb-2 block text-sm font-bold text-slate-700">Reason for Referral *</label>
+                    <textarea id="referralReason" name="referralReason" rows="4" required placeholder="Please describe why this individual would benefit from IRF services..." class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100"></textarea>
                 </div>
-                
-                <div class="form-group">
-                    <label for="urgency">Urgency Level *</label>
-                    <select id="urgency" name="urgency" required>
-                        <option value="">Select Urgency</option>
-                        <option value="High">High - Immediate support needed</option>
-                        <option value="Medium">Medium - Support needed within 30 days</option>
-                        <option value="Low">Low - Planning for future release</option>
-                    </select>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="form-group">
+                        <label for="urgency" class="mb-2 block text-sm font-bold text-slate-700">Urgency Level *</label>
+                        <select id="urgency" name="urgency" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100">
+                            <option value="">Select Urgency</option>
+                            <option value="High">High - Immediate support needed</option>
+                            <option value="Medium">Medium - Support needed within 30 days</option>
+                            <option value="Low">Low - Planning for future release</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="additionalNotes" class="mb-2 block text-sm font-bold text-slate-700">Additional Notes</label>
+                        <textarea id="additionalNotes" name="additionalNotes" rows="3" placeholder="Any additional information that would help us provide better support..." class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100"></textarea>
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="additionalNotes">Additional Notes</label>
-                    <textarea id="additionalNotes" name="additionalNotes" rows="3" placeholder="Any additional information that would help us provide better support..."></textarea>
-                </div>
-                
                 <input type="hidden" id="referral_csrf_token" name="csrf_token" value="">
-                
-                <div class="form-buttons">
-                    <button type="submit" class="btn-primary">Submit Referral</button>
-                    <button type="button" class="btn-secondary modal-close">Cancel</button>
+                <div class="form-buttons flex flex-col gap-3 sm:flex-row">
+                    <button type="submit" class="rounded-full bg-slate-900 px-6 py-3 font-bold text-white hover:bg-slate-700">Submit Referral</button>
+                    <button type="button" class="modal-close rounded-full border border-slate-300 px-6 py-3 font-bold text-slate-900 hover:border-orange-500 hover:text-orange-600">Cancel</button>
                 </div>
-                
                 <div id="referral-message" class="referral-message" style="display: none;"></div>
             </form>
         </div>
     </div>
 
-    <script src="script.js?v=1.0.3"></script>
+    <script src="script.js?v=1.0.6"></script>
 </body>
-</html> 
+</html>

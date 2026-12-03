@@ -12,7 +12,7 @@ $message .= "Time: " . date('Y-m-d H:i:s') . "\n";
 $message .= "Server: " . $_SERVER['SERVER_NAME'] . "\n";
 $message .= "PHP Version: " . phpversion() . "\n";
 
-$headers = 'From: noreply@incarcerationrestoration.org' . "\r\n" .
+$headers = 'From: incarcerationrestoration@gmail.com' . "\r\n" .
            'Content-Type: text/plain; charset=UTF-8' . "\r\n" .
            'X-Mailer: PHP/' . phpversion();
 

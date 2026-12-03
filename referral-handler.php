@@ -81,13 +81,13 @@ if (!filter_var($referrer_email, FILTER_VALIDATE_EMAIL)) {
 }
 
 // Age validation
-if ($participant_age < 18 || $participant_age > 24) {
-    echo json_encode(['success' => false, 'message' => 'Participant age must be between 18-24']);
+if ($participant_age < 18 || $participant_age > 120) {
+    echo json_encode(['success' => false, 'message' => 'Participant age must be 18 or older']);
     exit;
 }
 
-// Email configuration - try multiple approaches
-$to = 'foundation@incarcerationrestoration.org'; // Use your personal email for testing
+// Email configuration - referral submissions route to the original foundation inbox.
+$to = 'foundation@incarcerationrestoration.org';
 $subject = 'New Referral Submission - IRF';
 $message = "New Referral Submission\n\n";
 $message .= "REFERRER INFORMATION:\n";
